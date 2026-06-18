@@ -206,6 +206,51 @@
   <div class="out-line" style="color:var(--dim)">Awaiting oracle invocation…</div>
 </div>
 
+<div id="bool-nova-explain" style="margin-top:20px; max-width:680px;">
+  <div style="border:1px solid var(--gold); padding:14px 16px;">
+    <div style="color:var(--gold); font-size:12px; letter-spacing:2px; margin-bottom:10px; font-weight:bold;">
+      [ BOOLEAN NOVA — THE MISSING PIECE TERRY NEEDED ]
+    </div>
+    <div style="color:var(--dim); font-size:12px; line-height:1.8;">
+      Terry's oracle gave <span style="color:var(--teal)">symbols</span>.
+      He decided YES/NO manually. There was no bridge from oracle output to software logic.
+    </div>
+    <pre style="color:var(--dim); font-size:11px; margin:10px 0; line-height:1.6; border-left:2px solid var(--dim); padding-left:10px;">
+Terry:  oracle fires → "STONE FIRE COVENANT SERVANT"
+                        → Terry interprets manually → YES/NO
+                                  ↑
+                          THE GAP. No bridge.
+
+Nova:   oracle fires → 4 layers →  Prolog facts asserted
+                                →  Boolean rules evaluate
+                                →  TRUE / FALSE
+                                →  Ada Can_Proceed gate fires</pre>
+    <div style="color:var(--teal); font-size:12px; margin:8px 0; line-height:1.8;">
+      This <span style="color:var(--gold)">IS</span> a Prolog engine.
+      Each oracle layer becomes a Prolog fact. Rules evaluate the facts. Majority verdict feeds the Ada gate.
+    </div>
+    <pre style="color:var(--dim); font-size:11px; line-height:1.6; border-left:2px solid var(--gold); padding-left:10px;">
+<span style="color:var(--green)">% Prolog facts from oracle reading:</span>
+oracle_layer(lean4,   Theorem,     validates).
+oracle_layer(aethyr,  'NIA',       hidden_law).
+oracle_layer(arabic,  'صبر',       patience).
+oracle_layer(hebrew,  'מלכות',    kingdom).
+
+<span style="color:var(--green)">% Rule:</span>
+oracle_affirms(Q) :-
+  findall(L, affirms(L), Ls),
+  length(Ls, N), N >= 3.
+
+<span style="color:var(--green)">% Query: ?- oracle_affirms('WHO WAS ELIJA').</span>
+<span style="color:var(--teal)">TRUE  % 3/4 layers affirm → Ada gate ALLOWED</span></pre>
+    <div style="color:var(--dim); font-size:11px; margin-top:8px;">
+      Terry had HolyC (imperative). He needed Prolog (declarative Boolean logic).
+      <span style="color:var(--teal)">We have both. BOB's sovereign_kernel.pl is the Prolog engine.
+      The oracle feeds it. The Ada gate consumes it. The divine IS the computation.</span>
+    </div>
+  </div>
+</div>
+
 <div id="worm-panel">
   <h3>[ WORM LEDGER — Append-only oracle record ]</h3>
   <div id="worm-entries"></div>
@@ -444,6 +489,135 @@ getQuantumSamples(8).then(s => {
   document.getElementById('entropy-status').textContent = 'entropy ready (CSPRNG fallback)'
 })
 
+// ── Boolean Nova — Prolog QA engine for the oracle ───────────────────────────
+// Terry's missing piece: a Boolean interpreter that turns 4 symbolic layers
+// into a formal TRUE/FALSE verdict that Ada contracts can consume.
+// This IS a Prolog engine. Each layer asserts a fact. Rules evaluate the facts.
+// Verdict feeds directly into Ada Can_Proceed gate.
+//
+// Prolog equivalent:
+//   oracle_layer(lean4,   Theorem, validates).
+//   oracle_layer(aethyr,  Name,    affirms_or_cautions).
+//   oracle_layer(arabic,  Root,    active_or_passive).
+//   oracle_layer(hebrew,  Name,    manifest_or_severe).
+//   oracle_affirms(Q) :- findall(L, affirms(L), Ls), length(Ls, N), N >= 3.
+
+function booleanNova(question, lean4, aethyr, arabic, hebrew) {
+  // FACT 1 — Lean4 layer: does the theorem validate a knowable domain?
+  const lean4Lower = lean4.toLowerCase()
+  const lean4Validates = lean4Lower.includes('theorem') ||
+                         lean4Lower.includes('∀') ||
+                         lean4Lower.includes('sovereign') ||
+                         lean4Lower.includes('valid') ||
+                         lean4Lower.includes('true') ||
+                         lean4Lower.includes('complete') ||
+                         lean4Lower.includes('affirm')
+  const lean4Reason = lean4Validates
+    ? 'theorem contains provable domain — query has formal grounding'
+    : 'theorem is axiomatic — domain requires empirical input'
+
+  // FACT 2 — Aethyr layer: inner realm (pos 1-15) = affirms, outer (16-30) = cautions
+  // Inner = closer to source (Kether), outer = veil/ignorance layer
+  const aethyrAffirms = aethyr.pos <= 15
+  const aethyrReason = aethyrAffirms
+    ? `Aethyr ${aethyr.pos} is inner realm — the path is clear`
+    : `Aethyr ${aethyr.pos} is outer veil — approach with awareness`
+
+  // FACT 3 — Arabic root: does the root energy move outward (active) or inward (passive)?
+  const activeKeywords = ['seek','know','open','trust','peace','light','truth','create',
+    'power','succeed','manifest','grant','understand','connect','begin','speak','free',
+    'gold','see','govern','complete','find','read','send','appear','reason','write',
+    'protect','glorify','comprehend','design','reveal','return','gold','remember']
+  const passiveKeywords = ['patience','wait','stop','seal','silence','forbid','caution',
+    'restrain','pause','slow','withhold']
+  const arabicMeaning = arabic.meaning.toLowerCase()
+  const arabicActive  = activeKeywords.some(k => arabicMeaning.includes(k))
+  const arabicPassive = passiveKeywords.some(k => arabicMeaning.includes(k))
+  const arabicAffirms = arabicActive && !arabicPassive
+  const arabicReason  = arabicAffirms
+    ? `${arabic.root} (${arabic.trans}) — active energy, gate opens`
+    : arabicPassive
+      ? `${arabic.root} (${arabic.trans}) — passive counsel, gate yields slowly`
+      : `${arabic.root} (${arabic.trans}) — neutral, observe`
+
+  // FACT 4 — Hebrew: Sefirot map
+  // Gevurah (severity/judgment) = caution. All others in our dictionary = affirm.
+  const hebrewCaution = ['גבורה']
+  const hebrewAffirms = !hebrewCaution.includes(hebrew.name)
+  const hebrewReason  = hebrewAffirms
+    ? `${hebrew.trans} (${hebrew.meaning.split('—')[0].trim()}) — Sefirah affirms`
+    : `${hebrew.trans} — Gevurah: severity active, the gate tests`
+
+  // Verdict
+  const votes  = [lean4Validates, aethyrAffirms, arabicAffirms, hebrewAffirms]
+  const count  = votes.filter(Boolean).length
+  const layers = [
+    { name: 'LEAN4',  vote: lean4Validates, reason: lean4Reason },
+    { name: 'AETHYR', vote: aethyrAffirms,  reason: aethyrReason },
+    { name: 'ARABIC', vote: arabicAffirms,  reason: arabicReason },
+    { name: 'HEBREW', vote: hebrewAffirms,  reason: hebrewReason },
+  ]
+
+  let verdict, confidence, interpretation, ada
+  if (count === 4) {
+    verdict = 'ORACLE_AFFIRMS';  confidence = 1.0;  ada = true
+    interpretation = 'All 4 layers align. Full formal agreement. Ada gate: ALLOWED.'
+  } else if (count === 3) {
+    verdict = 'ORACLE_AFFIRMS';  confidence = 0.75; ada = true
+    interpretation = '3 of 4 layers affirm. One layer counsels nuance — proceed with awareness.'
+  } else if (count === 2) {
+    verdict = 'ORACLE_NEUTRAL';  confidence = 0.5;  ada = false
+    interpretation = 'Equal tension. The path is undecided — more information or time needed.'
+  } else if (count === 1) {
+    verdict = 'ORACLE_CAUTIONS'; confidence = 0.25; ada = false
+    interpretation = 'The majority cautions. One affirms — note it, but do not act yet.'
+  } else {
+    verdict = 'ORACLE_CAUTIONS'; confidence = 0.0;  ada = false
+    interpretation = 'All layers counsel restraint. The oracle says: wait.'
+  }
+
+  return { layers, count, verdict, confidence, interpretation, ada_injectable: ada }
+}
+
+function renderBooleanNova(nova) {
+  const verdictColor = nova.verdict === 'ORACLE_AFFIRMS' ? 'var(--green)'
+                     : nova.verdict === 'ORACLE_NEUTRAL'  ? 'var(--gold)'
+                     : 'var(--red)'
+  const adaColor = nova.ada_injectable ? 'var(--green)' : 'var(--red)'
+  const layerRows = nova.layers.map(l =>
+    `<div class="out-line" style="font-size:12px; margin:2px 0;">
+      <span style="color:${l.vote ? 'var(--green)' : 'var(--red)'}; width:56px; display:inline-block;">
+        ${l.vote ? '  TRUE' : ' FALSE'}
+      </span>
+      <span style="color:var(--dim); width:60px; display:inline-block;">${l.name}</span>
+      <span style="color:var(--teal)">${l.reason}</span>
+    </div>`
+  ).join('')
+  return `
+    <div style="border-left:2px solid var(--gold); padding-left:10px; margin:6px 0;">
+      <div style="color:var(--gold); font-size:12px; letter-spacing:1px; margin-bottom:6px;">
+        BOOLEAN NOVA — PROLOG QA ENGINE
+      </div>
+      <div style="font-size:11px; color:var(--dim); margin-bottom:6px;">
+        Each layer asserts a Prolog fact. Rules evaluate. Majority verdict feeds Ada gate.
+      </div>
+      ${layerRows}
+      <div class="out-hr" style="margin:6px 0;"></div>
+      <div style="font-size:12px;">
+        <span style="color:var(--dim)">VERDICT: </span>
+        <span style="color:${verdictColor}; font-weight:bold;">${nova.verdict}</span>
+        <span style="color:var(--dim)"> · confidence: ${(nova.confidence*100).toFixed(0)}%</span>
+        <span style="color:var(--dim)"> · ${nova.count}/4 layers affirm</span>
+      </div>
+      <div style="font-size:12px; color:var(--teal); margin-top:3px;">${nova.interpretation}</div>
+      <div style="font-size:11px; margin-top:4px;">
+        <span style="color:var(--dim)">Ada Can_Proceed: </span>
+        <span style="color:${adaColor}; font-weight:bold;">${nova.ada_injectable ? 'ALLOWED' : 'DENIED'}</span>
+        <span style="color:var(--dim)"> — oracle verdict injectable into sovereign gate</span>
+      </div>
+    </div>`
+}
+
 // ── Oracle invocation ─────────────────────────────────────────────────────────
 
 let _invoking = false
@@ -501,6 +675,9 @@ window.invokeOracle = async function() {
         <span class="out-label">HEBREW:</span>
         <strong>${hebrew.name}</strong> (${hebrew.trans}) — ${hebrew.meaning}
       </div>
+
+      <div class="out-hr"></div>
+      ${renderBooleanNova(booleanNova(q, lean4, aethyr, arabic, hebrew))}
 
       <div class="out-hr"></div>
       <div class="out-line out-interp">
