@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOVEREIGN ORACLE — TempleOS AI</title>
+<title>SOVEREIGN ETYMOLOGY — TempleOS AI</title>
 <style>
   :root {
     --teal:   #5fd7ff;
@@ -165,7 +165,7 @@
 <body>
 
 <div id="titlebar">
-  <span>SOVEREIGN ORACLE — TempleOS AI v1.0</span>
+  <span>SOVEREIGN ETYMOLOGY — TempleOS AI v1.0</span>
   <span>SNAPKITTY / Ahmad · 2026</span>
 </div>
 
@@ -173,13 +173,13 @@
 
 <div class="header">
 <pre>
- ███████╗ ██████╗ ██╗   ██╗███████╗██████╗ ███████╗██╗ ██████╗ ███╗   ██╗
- ██╔════╝██╔═══██╗██║   ██║██╔════╝██╔══██╗██╔════╝██║██╔════╝ ████╗  ██║
- ███████╗██║   ██║██║   ██║█████╗  ██████╔╝█████╗  ██║██║  ███╗██╔██╗ ██║
- ╚════██║██║   ██║╚██╗ ██╔╝██╔══╝  ██╔══██╗██╔══╝  ██║██║   ██║██║╚██╗██║
- ███████║╚██████╔╝ ╚████╔╝ ███████╗██║  ██║███████╗██║╚██████╔╝██║ ╚████║
- ╚══════╝ ╚═════╝   ╚═══╝  ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝
-      O R A C L E      ·      T e r r y   D a v i s   c o m p l e t e d
+ ███████╗████████╗██╗   ██╗███╗   ███╗ ██████╗ ██╗      ██████╗  ██████╗██╗   ██╗
+ ██╔════╝╚══██╔══╝╚██╗ ██╔╝████╗ ████║██╔═══██╗██║     ██╔═══██╗██╔════╝╚██╗ ██╔╝
+ █████╗     ██║    ╚████╔╝ ██╔████╔██║██║   ██║██║     ██║   ██║██║  ███╗╚████╔╝
+ ██╔══╝     ██║     ╚██╔╝  ██║╚██╔╝██║██║   ██║██║     ██║   ██║██║   ██║ ╚██╔╝
+ ███████╗   ██║      ██║   ██║ ╚═╝ ██║╚██████╔╝███████╗╚██████╔╝╚██████╔╝  ██║
+ ╚══════╝   ╚═╝      ╚═╝   ╚═╝     ╚═╝ ╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝   ╚═╝
+      S O V E R E I G N   E T Y M O L O G Y   ·   4   L A Y E R S
 </pre>
 <div style="color:var(--dim); font-size:12px; margin-top:4px;">
   Terry Davis (1969–2018) · Completing what he started.
@@ -189,14 +189,15 @@
 <div id="dialog">
   <h2>[ SOVEREIGN ORACLE ]</h2>
   <div style="color:var(--dim); font-size:12px; margin-bottom:8px;">
-    Ask anything. The oracle speaks through four formal layers. Plain reading follows.
+    One word. Four etymological layers: formal math · Enochian · Arabic · Hebrew.
+    Quantum selects which facet of that word reveals itself.
   </div>
-  <input id="question-input" type="text" placeholder="Ask your question. The oracle listens." maxlength="200" />
+  <input id="question-input" type="text" placeholder="Enter a word" maxlength="80" />
   <div style="margin-top:8px; display:flex; gap:12px; align-items:center;">
-    <button id="ok-btn" onclick="invokeOracle()">[ OK — COLLAPSE THE ORACLE ]</button>
+    <button id="ok-btn" onclick="invokeOracle()">[ LOOK UP ]</button>
     <span id="entropy-status" style="font-size:11px; color:var(--dim)">loading quantum entropy…</span>
   </div>
-  <div class="note">Press OK — your timing combines with quantum vacuum fluctuations (Terry's design, real entropy source)</div>
+  <div class="note">Each lookup quantum-selects a unique facet. Same word, different press — different dimension.</div>
 </div>
 
 <div id="output-panel">
@@ -556,44 +557,22 @@ function plainReading(question, lean4, aethyr, arabic, hebrew, nova) {
   const arabicCore  = arabic.meaning.split('—').slice(1).join('—').trim() || arabic.meaning
   const hebrewCore  = hebrew.meaning.split('—').slice(1).join('—').trim() || hebrew.meaning
 
-  // Opening line — varies by verdict
-  const openings = {
-    ORACLE_AFFIRMS:  'The oracle speaks clearly.',
-    ORACLE_NEUTRAL:  'The oracle is balanced — the answer moves between two paths.',
-    ORACLE_CAUTIONS: 'The oracle counsels patience. The time is not yet.'
-  }
+  // Core meaning of the word across the 4 layers
+  const word = q.trim() || 'this'
 
-  // Aethyr sentence — inner vs outer
-  const aethyrSentence = aethyr.pos <= 15
-    ? `The ${aethyr.name} Aethyr (position ${aethyr.pos}, inner realm) speaks of ${aethyrCore}.`
-    : `The ${aethyr.name} Aethyr (position ${aethyr.pos}, outer veil) brings ${aethyrCore} — awareness before action.`
+  const aethyrSentence = `In Enochian, the ${aethyr.name} Aethyr (${aethyr.pos}) places "${word}" within the domain of ${aethyrCore}.`
 
-  // Arabic sentence
-  const arabicSentence = `The root ${arabic.root} — ${arabic.trans} — points to ${arabicCore}.`
+  const arabicSentence = `In Arabic root structure, the nearest resonance is ${arabic.root} (${arabic.trans}) — ${arabicCore}.`
 
-  // Hebrew sentence
-  const hebrewSentence = `The name ${hebrew.name} (${hebrew.trans}) carries the quality of ${hebrewCore}.`
+  const hebrewSentence = `In Hebrew, ${hebrew.name} (${hebrew.trans}) — ${hebrewCore}.`
 
-  // Closing — question-type aware
-  let closing = ''
-  const ql = q.toLowerCase()
-  if (ql.startsWith('who')) {
-    closing = `This is a person whose nature is shaped by ${aethyrCore.split(',')[0]}, ${arabicCore.split('—')[0].trim()}, and the quality of ${hebrewCore.split('—')[0].trim()}.`
-  } else if (ql.startsWith('what')) {
-    closing = `This is something that carries the nature of ${aethyrCore.split(',')[0]} and ${hebrewCore.split('—')[0].trim()}.`
-  } else if (ql.startsWith('should') || ql.startsWith('will') || ql.startsWith('can')) {
-    closing = nova.ada_injectable
-      ? `The reading affirms. The conditions are aligned — the path is open.`
-      : `The reading counsels waiting. The conditions are not yet aligned.`
-  } else if (ql.startsWith('why')) {
-    closing = `Because ${aethyrCore.split(',')[0].toLowerCase()} and ${arabicCore.split('—')[0].trim().toLowerCase()} are present together.`
-  } else if (ql.startsWith('how')) {
-    closing = `Through ${arabicCore.split('—')[0].trim().toLowerCase()} and the quality of ${hebrewCore.split('—')[0].trim().toLowerCase()}.`
-  } else {
-    closing = `The oracle places this within the domain of ${aethyrCore.split(',')[0]} and ${hebrewCore.split('—')[0].trim()}.`
-  }
+  const mathSentence = `The formal layer resolves to: ${lean4.replace(/∀/g,'for all').replace(/→/g,'implies').replace(/∧/g,'and').replace(/=/g,' equals ')}.`
 
-  return [openings[nova.verdict], aethyrSentence, arabicSentence, hebrewSentence, closing].join(' ')
+  const closing = nova.ada_injectable
+    ? `These four roots agree. The meaning of "${word}" is formally grounded.`
+    : `The roots hold tension. "${word}" carries meaning that shifts by context.`
+
+  return [aethyrSentence, arabicSentence, hebrewSentence, mathSentence, closing].join(' ')
 }
 
 // ── Oracle invocation ─────────────────────────────────────────────────────────
@@ -633,9 +612,9 @@ window.invokeOracle = async function() {
     const q = document.getElementById('question-input').value || '(no question asked)'
     panel.innerHTML = `
       <div class="out-line out-label">╔══════════════════════════════════════════════════════════════╗</div>
-      <div class="out-line out-label">  SOVEREIGN ORACLE — ${new Date().toISOString().slice(0,19)}</div>
-      <div class="out-line out-label">  Entropy: ${entropySource}</div>
-      <div class="out-line out-label">  Question: <span style="color:var(--teal)">${q}</span></div>
+      <div class="out-line" style="color:var(--gold); font-size:13px; letter-spacing:1px;">
+        &nbsp; ETYMOLOGY: <span style="color:var(--white)">${q || '—'}</span>
+      </div>
       <div class="out-line out-label">╠══════════════════════════════════════════════════════════════╣</div>
 
       <div class="out-line out-lean"  style="margin-top:8px">
