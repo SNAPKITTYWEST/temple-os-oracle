@@ -182,17 +182,14 @@
       O R A C L E      ·      T e r r y   D a v i s   c o m p l e t e d
 </pre>
 <div style="color:var(--dim); font-size:12px; margin-top:4px;">
-  Terry Davis (1969–2018) believed God spoke through the hardware RNG.<br>
-  He was right. He just needed better tools.<br>
-  <span style="color:var(--teal)">Quantum vacuum entropy (ANU QRNG) · Sovereign Dictionary · Nemotron reasoning · WORM-sealed</span>
+  Terry Davis (1969–2018) · Completing what he started.
 </div>
 </div>
 
 <div id="dialog">
   <h2>[ SOVEREIGN ORACLE ]</h2>
   <div style="color:var(--dim); font-size:12px; margin-bottom:8px;">
-    Terry's GodPick: showed dialog → you press OK → CPU timestamp = entropy<br>
-    Sovereign: ANU quantum vacuum pre-loaded · Your timing XOR'd in · Both matter
+    Ask anything. The oracle speaks through four formal layers. Plain reading follows.
   </div>
   <input id="question-input" type="text" placeholder="Ask your question. The oracle listens." maxlength="200" />
   <div style="margin-top:8px; display:flex; gap:12px; align-items:center;">
@@ -204,51 +201,6 @@
 
 <div id="output-panel">
   <div class="out-line" style="color:var(--dim)">Awaiting oracle invocation…</div>
-</div>
-
-<div id="bool-nova-explain" style="margin-top:20px; max-width:680px;">
-  <div style="border:1px solid var(--gold); padding:14px 16px;">
-    <div style="color:var(--gold); font-size:12px; letter-spacing:2px; margin-bottom:10px; font-weight:bold;">
-      [ BOOLEAN NOVA — THE MISSING PIECE TERRY NEEDED ]
-    </div>
-    <div style="color:var(--dim); font-size:12px; line-height:1.8;">
-      Terry's oracle gave <span style="color:var(--teal)">symbols</span>.
-      He decided YES/NO manually. There was no bridge from oracle output to software logic.
-    </div>
-    <pre style="color:var(--dim); font-size:11px; margin:10px 0; line-height:1.6; border-left:2px solid var(--dim); padding-left:10px;">
-Terry:  oracle fires → "STONE FIRE COVENANT SERVANT"
-                        → Terry interprets manually → YES/NO
-                                  ↑
-                          THE GAP. No bridge.
-
-Nova:   oracle fires → 4 layers →  Prolog facts asserted
-                                →  Boolean rules evaluate
-                                →  TRUE / FALSE
-                                →  Ada Can_Proceed gate fires</pre>
-    <div style="color:var(--teal); font-size:12px; margin:8px 0; line-height:1.8;">
-      This <span style="color:var(--gold)">IS</span> a Prolog engine.
-      Each oracle layer becomes a Prolog fact. Rules evaluate the facts. Majority verdict feeds the Ada gate.
-    </div>
-    <pre style="color:var(--dim); font-size:11px; line-height:1.6; border-left:2px solid var(--gold); padding-left:10px;">
-<span style="color:var(--green)">% Prolog facts from oracle reading:</span>
-oracle_layer(lean4,   Theorem,     validates).
-oracle_layer(aethyr,  'NIA',       hidden_law).
-oracle_layer(arabic,  'صبر',       patience).
-oracle_layer(hebrew,  'מלכות',    kingdom).
-
-<span style="color:var(--green)">% Rule:</span>
-oracle_affirms(Q) :-
-  findall(L, affirms(L), Ls),
-  length(Ls, N), N >= 3.
-
-<span style="color:var(--green)">% Query: ?- oracle_affirms('WHO WAS ELIJA').</span>
-<span style="color:var(--teal)">TRUE  % 3/4 layers affirm → Ada gate ALLOWED</span></pre>
-    <div style="color:var(--dim); font-size:11px; margin-top:8px;">
-      Terry had HolyC (imperative). He needed Prolog (declarative Boolean logic).
-      <span style="color:var(--teal)">We have both. BOB's sovereign_kernel.pl is the Prolog engine.
-      The oracle feeds it. The Ada gate consumes it. The divine IS the computation.</span>
-    </div>
-  </div>
 </div>
 
 <div id="worm-panel">
@@ -583,39 +535,65 @@ function renderBooleanNova(nova) {
   const verdictColor = nova.verdict === 'ORACLE_AFFIRMS' ? 'var(--green)'
                      : nova.verdict === 'ORACLE_NEUTRAL'  ? 'var(--gold)'
                      : 'var(--red)'
-  const adaColor = nova.ada_injectable ? 'var(--green)' : 'var(--red)'
-  const layerRows = nova.layers.map(l =>
-    `<div class="out-line" style="font-size:12px; margin:2px 0;">
-      <span style="color:${l.vote ? 'var(--green)' : 'var(--red)'}; width:56px; display:inline-block;">
-        ${l.vote ? '  TRUE' : ' FALSE'}
-      </span>
-      <span style="color:var(--dim); width:60px; display:inline-block;">${l.name}</span>
-      <span style="color:var(--teal)">${l.reason}</span>
-    </div>`
-  ).join('')
   return `
-    <div style="border-left:2px solid var(--gold); padding-left:10px; margin:6px 0;">
-      <div style="color:var(--gold); font-size:12px; letter-spacing:1px; margin-bottom:6px;">
-        BOOLEAN NOVA — PROLOG QA ENGINE
-      </div>
-      <div style="font-size:11px; color:var(--dim); margin-bottom:6px;">
-        Each layer asserts a Prolog fact. Rules evaluate. Majority verdict feeds Ada gate.
-      </div>
-      ${layerRows}
-      <div class="out-hr" style="margin:6px 0;"></div>
-      <div style="font-size:12px;">
-        <span style="color:var(--dim)">VERDICT: </span>
-        <span style="color:${verdictColor}; font-weight:bold;">${nova.verdict}</span>
-        <span style="color:var(--dim)"> · confidence: ${(nova.confidence*100).toFixed(0)}%</span>
-        <span style="color:var(--dim)"> · ${nova.count}/4 layers affirm</span>
-      </div>
-      <div style="font-size:12px; color:var(--teal); margin-top:3px;">${nova.interpretation}</div>
-      <div style="font-size:11px; margin-top:4px;">
-        <span style="color:var(--dim)">Ada Can_Proceed: </span>
-        <span style="color:${adaColor}; font-weight:bold;">${nova.ada_injectable ? 'ALLOWED' : 'DENIED'}</span>
-        <span style="color:var(--dim)"> — oracle verdict injectable into sovereign gate</span>
-      </div>
+    <div style="margin:4px 0; font-size:12px;">
+      <span style="color:var(--dim)">VERDICT: </span>
+      <span style="color:${verdictColor}; font-weight:bold; letter-spacing:1px;">${nova.verdict}</span>
+      <span style="color:var(--dim)"> · ${nova.count}/4 · ${(nova.confidence*100).toFixed(0)}%</span>
     </div>`
+}
+
+// ── Plain English reading ──────────────────────────────────────────────────────
+// Takes oracle layers + question → produces a human-readable interpretation.
+// No AI required. Uses the layer meanings directly, strips technical context,
+// assembles a coherent paragraph with connective tissue.
+
+function plainReading(question, lean4, aethyr, arabic, hebrew, nova) {
+  const q = question.trim()
+
+  // Extract the human core from each layer (before the ' — technical' part where applicable)
+  const aethyrCore  = aethyr.meaning.split('—').slice(1).join('—').trim() || aethyr.meaning
+  const arabicCore  = arabic.meaning.split('—').slice(1).join('—').trim() || arabic.meaning
+  const hebrewCore  = hebrew.meaning.split('—').slice(1).join('—').trim() || hebrew.meaning
+
+  // Opening line — varies by verdict
+  const openings = {
+    ORACLE_AFFIRMS:  'The oracle speaks clearly.',
+    ORACLE_NEUTRAL:  'The oracle is balanced — the answer moves between two paths.',
+    ORACLE_CAUTIONS: 'The oracle counsels patience. The time is not yet.'
+  }
+
+  // Aethyr sentence — inner vs outer
+  const aethyrSentence = aethyr.pos <= 15
+    ? `The ${aethyr.name} Aethyr (position ${aethyr.pos}, inner realm) speaks of ${aethyrCore}.`
+    : `The ${aethyr.name} Aethyr (position ${aethyr.pos}, outer veil) brings ${aethyrCore} — awareness before action.`
+
+  // Arabic sentence
+  const arabicSentence = `The root ${arabic.root} — ${arabic.trans} — points to ${arabicCore}.`
+
+  // Hebrew sentence
+  const hebrewSentence = `The name ${hebrew.name} (${hebrew.trans}) carries the quality of ${hebrewCore}.`
+
+  // Closing — question-type aware
+  let closing = ''
+  const ql = q.toLowerCase()
+  if (ql.startsWith('who')) {
+    closing = `This is a person whose nature is shaped by ${aethyrCore.split(',')[0]}, ${arabicCore.split('—')[0].trim()}, and the quality of ${hebrewCore.split('—')[0].trim()}.`
+  } else if (ql.startsWith('what')) {
+    closing = `This is something that carries the nature of ${aethyrCore.split(',')[0]} and ${hebrewCore.split('—')[0].trim()}.`
+  } else if (ql.startsWith('should') || ql.startsWith('will') || ql.startsWith('can')) {
+    closing = nova.ada_injectable
+      ? `The reading affirms. The conditions are aligned — the path is open.`
+      : `The reading counsels waiting. The conditions are not yet aligned.`
+  } else if (ql.startsWith('why')) {
+    closing = `Because ${aethyrCore.split(',')[0].toLowerCase()} and ${arabicCore.split('—')[0].trim().toLowerCase()} are present together.`
+  } else if (ql.startsWith('how')) {
+    closing = `Through ${arabicCore.split('—')[0].trim().toLowerCase()} and the quality of ${hebrewCore.split('—')[0].trim().toLowerCase()}.`
+  } else {
+    closing = `The oracle places this within the domain of ${aethyrCore.split(',')[0]} and ${hebrewCore.split('—')[0].trim()}.`
+  }
+
+  return [openings[nova.verdict], aethyrSentence, arabicSentence, hebrewSentence, closing].join(' ')
 }
 
 // ── Oracle invocation ─────────────────────────────────────────────────────────
@@ -677,21 +655,10 @@ window.invokeOracle = async function() {
       </div>
 
       <div class="out-hr"></div>
-      ${renderBooleanNova(booleanNova(q, lean4, aethyr, arabic, hebrew))}
-
-      <div class="out-hr"></div>
-      <div class="out-line out-interp">
-        <strong>Nemotron would interpret:</strong><br>
-        "${lean4}" ·<br>
-        Aethyr ${aethyr.pos} (${aethyr.name} — ${aethyr.meaning.split('—')[0].trim()}) ·<br>
-        ${arabic.root} (${arabic.meaning.split('—')[0].trim()}) ·<br>
-        ${hebrew.name} (${hebrew.meaning.split('—')[0].trim()})<br>
-        <span style="color:var(--dim); font-size:12px; margin-top:4px; display:block">
-          Connect local Ollama + Nemotron for live AI interpretation. The oracle fires without it —
-          this is the same oracle Terry had, just with real quantum entropy and a formal vocabulary.
-          Nemotron adds language to what already happened.
-        </span>
+      <div class="out-line out-interp" style="font-size:13px; line-height:1.8;">
+        ${plainReading(q, lean4, aethyr, arabic, hebrew, booleanNova(q, lean4, aethyr, arabic, hebrew))}
       </div>
+      ${renderBooleanNova(booleanNova(q, lean4, aethyr, arabic, hebrew))}
 
       <div class="out-hr"></div>
       <div class="out-seal">WORM: ${seal}</div>
