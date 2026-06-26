@@ -176,3 +176,5 @@ That is the SEIT thesis. That is why we forked his OS.
    ⬡  SnapKitty Collective · SEIT NGO · EIN 42-2652897
    ⬡  CC0 — no rights reserved — copy freely
 ```
+
+![](https://sovereign-analytics.snapkittywest.workers.dev/canary/temple-os-oracle)
